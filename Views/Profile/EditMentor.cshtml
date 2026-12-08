@@ -1,0 +1,66 @@
+﻿@model SmartMatchMVC.Models.Mentor
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h1>My Profile (Mentor)</h1>
+<p>Complete your profile so mentees can find you.</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="EditMentor" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" disabled />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" disabled />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Industry" class="form-label"></label>
+                <input asp-for="Industry" class="form-control" placeholder="e.g. Software" />
+                <span asp-validation-for="Industry" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Skills" class="form-label"></label>
+                <input asp-for="Skills" class="form-control" placeholder="e.g. C#, ASP.NET, SQL" />
+                <span asp-validation-for="Skills" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ExperienceYears" class="form-label"></label>
+                <input asp-for="ExperienceYears" class="form-control" />
+                <span asp-validation-for="ExperienceYears" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MaxMentees" class="form-label"></label>
+                <input asp-for="MaxMentees" class="form-control" />
+                <span asp-validation-for="MaxMentees" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="IsAvailable" class="form-check-input" />
+                <label asp-for="IsAvailable" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

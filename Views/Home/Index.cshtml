@@ -1,0 +1,64 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center py-4">
+    <h1 class="display-4">Smart Match</h1>
+    <p class="lead">Mentor-Mentee Matching System for Innovation Hubs</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>About the system</h4>
+        <p>
+            Innovation Hubs often pair mentees with mentors manually, which is slow and can give poor matches.
+            Smart Match compares the profiles of mentees and mentors, recommends the best matches with a score,
+            and manages requests, sessions, messages and feedback in one place.
+        </p>
+        <p><strong>Intended users:</strong> Mentees, Mentors and Hub Administrators.</p>
+    </div>
+    <div class="col-md-6">
+        <h4>What you can do</h4>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            @if (User.IsInRole("Mentee"))
+            {
+                <ul>
+                    <li>Complete your profile and find the best mentors for you</li>
+                    <li>Send mentorship requests and schedule sessions</li>
+                    <li>Message your mentor and give feedback</li>
+                </ul>
+                <a asp-controller="Match" asp-action="Index" class="btn btn-primary">Find Mentors</a>
+            }
+            else if (User.IsInRole("Mentor"))
+            {
+                <ul>
+                    <li>Complete your profile and set your availability</li>
+                    <li>Accept or reject mentorship requests</li>
+                    <li>Schedule sessions, message your mentees and give feedback</li>
+                </ul>
+                <a asp-controller="Requests" asp-action="Index" class="btn btn-primary">View Requests</a>
+            }
+            else
+            {
+                <ul>
+                    <li>Manage mentors and user accounts</li>
+                    <li>Review and override mentorship requests</li>
+                    <li>View reports on matches, mentorships and ratings</li>
+                </ul>
+                <a asp-controller="Reports" asp-action="Index" class="btn btn-primary">View Reports</a>
+            }
+        }
+        else
+        {
+            <ul>
+                <li>Create a profile as a mentee or a mentor</li>
+                <li>Get ranked mentor recommendations with a match score</li>
+                <li>Request mentorship, schedule sessions and share feedback</li>
+            </ul>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Register</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">Login</a>
+        }
+    </div>
+</div>

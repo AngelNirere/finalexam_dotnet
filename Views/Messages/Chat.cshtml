@@ -1,0 +1,51 @@
+﻿@model SmartMatchMVC.Models.Message
+
+@{
+    ViewData["Title"] = "Conversation";
+    var request = ViewBag.Request as SmartMatchMVC.Models.MentorshipRequest;
+    var messages = ViewBag.Messages as List<SmartMatchMVC.Models.Message>;
+    var myId = int.Parse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+}
+
+<h1>Conversation</h1>
+<p>
+    <strong>@request?.MenteeName</strong> and <strong>@request?.Mentor?.FullName</strong>
+    - @request?.Goal
+</p>
+
+<div class="border rounded p-3 mb-3 bg-white" style="max-height: 400px; overflow-y: auto;">
+    @if (messages == null || !messages.Any())
+    {
+        <p class="text-muted mb-0">No messages yet. Say hello!</p>
+    }
+    else
+    {
+        @foreach (var m in messages)
+        {
+            bool mine = m.SenderId == myId;
+            <div class="mb-2 @(mine ? "text-end" : "")">
+                <div class="d-inline-block p-2 rounded @(mine ? "bg-success text-white" : "bg-warning")" style="max-width: 75%;">
+                    <div>@m.Body</div>
+                    <small>@m.Sender?.FullName - @m.SentAt.ToString("yyyy-MM-dd HH:mm")</small>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<form asp-action="Send" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="RequestId" />
+
+    <div class="mb-3">
+        <textarea asp-for="Body" class="form-control" rows="3" placeholder="Type your message..."></textarea>
+        <span asp-validation-for="Body" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Send</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to Conversations</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

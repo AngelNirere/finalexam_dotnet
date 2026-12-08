@@ -1,0 +1,50 @@
+﻿@model IEnumerable<SmartMatchMVC.Models.Mentor>
+
+@{
+    ViewData["Title"] = "Mentors";
+}
+
+<h1>Mentors</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Mentor</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.FullName)</th>
+            <th>@Html.DisplayNameFor(m => m.Email)</th>
+            <th>@Html.DisplayNameFor(m => m.Industry)</th>
+            <th>@Html.DisplayNameFor(m => m.Skills)</th>
+            <th>@Html.DisplayNameFor(m => m.ExperienceYears)</th>
+            <th>@Html.DisplayNameFor(m => m.MaxMentees)</th>
+            <th>@Html.DisplayNameFor(m => m.IsAvailable)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Email</td>
+                <td>@item.Industry</td>
+                <td>@item.Skills</td>
+                <td>@item.ExperienceYears</td>
+                <td>@item.MaxMentees</td>
+                <td>@(item.IsAvailable ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,66 @@
+﻿@model SmartMatchMVC.Models.Mentor
+
+@{
+    ViewData["Title"] = "Mentor Details";
+}
+
+<h1>Mentor Details</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Full Name</dt>
+    <dd class="col-sm-9">@Model.FullName</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">Industry</dt>
+    <dd class="col-sm-9">@Model.Industry</dd>
+
+    <dt class="col-sm-3">Skills</dt>
+    <dd class="col-sm-9">@Model.Skills</dd>
+
+    <dt class="col-sm-3">Experience (years)</dt>
+    <dd class="col-sm-9">@Model.ExperienceYears</dd>
+
+    <dt class="col-sm-3">Max Mentees</dt>
+    <dd class="col-sm-9">@Model.MaxMentees</dd>
+
+    <dt class="col-sm-3">Available</dt>
+    <dd class="col-sm-9">@(Model.IsAvailable ? "Yes" : "No")</dd>
+</dl>
+
+<h4>Mentorship Requests</h4>
+
+@if (Model.Requests.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Mentee</th>
+                <th>Email</th>
+                <th>Goal</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Requests)
+            {
+                <tr>
+                    <td>@r.MenteeName</td>
+                    <td>@r.MenteeEmail</td>
+                    <td>@r.Goal</td>
+                    <td>@r.Status</td>
+                    <td>@r.RequestDate.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No requests yet.</p>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

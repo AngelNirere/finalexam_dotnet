@@ -1,0 +1,46 @@
+﻿@model IEnumerable<SmartMatchMVC.Models.Feedback>
+
+@{
+    ViewData["Title"] = "Feedback";
+}
+
+<h1>Session Feedback</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Session</th>
+            <th>Mentee</th>
+            <th>Mentor</th>
+            <th>From</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Session?.SessionDate.ToString("yyyy-MM-dd HH:mm") - @item.Session?.Topic</td>
+                <td>@item.Session?.Request?.MenteeName</td>
+                <td>@item.Session?.Request?.Mentor?.FullName</td>
+                <td>@item.User?.FullName (@item.User?.Role)</td>
+                <td>
+                    <strong>@item.Rating / 5</strong>
+                </td>
+                <td>@item.Comment</td>
+                <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+    </tbody>
+</table>

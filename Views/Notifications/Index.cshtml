@@ -1,0 +1,66 @@
+﻿@model IEnumerable<SmartMatchMVC.Models.Notification>
+
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<h1>Notifications</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (Model.Any(n => !n.IsRead))
+{
+    <form asp-action="MarkAllRead" method="post" class="mb-3">
+        <button type="submit" class="btn btn-primary btn-sm">Mark all as read</button>
+    </form>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">You have no notifications yet.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@item.Type</td>
+                    <td>@(item.IsRead ? (object)item.Message : Html.Raw("<strong>" + System.Net.WebUtility.HtmlEncode(item.Message) + "</strong>"))</td>
+                    <td>
+                        @if (item.IsRead)
+                        {
+                            <span class="badge bg-secondary">Read</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">New</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!item.IsRead)
+                        {
+                            <form asp-action="MarkRead" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-primary">Mark as read</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

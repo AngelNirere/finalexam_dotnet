@@ -1,0 +1,53 @@
+﻿@model SmartMatchMVC.Models.MentorshipRequest
+
+@{
+    ViewData["Title"] = "Edit Request";
+}
+
+<h1>Edit Mentorship Request</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="MenteeName" class="form-label"></label>
+                <input asp-for="MenteeName" class="form-control" />
+                <span asp-validation-for="MenteeName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MenteeEmail" class="form-label"></label>
+                <input asp-for="MenteeEmail" class="form-control" />
+                <span asp-validation-for="MenteeEmail" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Goal" class="form-label"></label>
+                <input asp-for="Goal" class="form-control" />
+                <span asp-validation-for="Goal" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MentorId" class="form-label"></label>
+                <select asp-for="MentorId" class="form-select" asp-items="ViewBag.Mentors"></select>
+                <span asp-validation-for="MentorId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Status" class="form-label"></label>
+                <select asp-for="Status" class="form-select" asp-items="ViewBag.Statuses"></select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

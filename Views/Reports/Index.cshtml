@@ -1,0 +1,101 @@
+﻿@model SmartMatchMVC.Models.ReportViewModel
+
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<h1>Admin Report</h1>
+<p>Summary of the mentorship program.</p>
+
+<div class="row text-center mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card border-success">
+            <div class="card-body">
+                <h2>@Model.TotalMatches</h2>
+                <p class="mb-0">Matches (accepted requests)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-success">
+            <div class="card-body">
+                <h2>@Model.ActiveMentorships</h2>
+                <p class="mb-0">Active mentorships</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-warning">
+            <div class="card-body">
+                <h2>@Model.OverallAverageRating.ToString("0.00") / 5</h2>
+                <p class="mb-0">Average rating</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-warning">
+            <div class="card-body">
+                <h2>@Model.TotalFeedback</h2>
+                <p class="mb-0">Feedback received</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h4>Users</h4>
+        <table class="table table-sm">
+            <tr><td>Total users</td><td>@Model.TotalUsers</td></tr>
+            <tr><td>Mentees</td><td>@Model.TotalMentees</td></tr>
+            <tr><td>Mentors</td><td>@Model.TotalMentors</td></tr>
+            <tr><td>Suspended</td><td>@Model.SuspendedUsers</td></tr>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <h4>Requests</h4>
+        <table class="table table-sm">
+            <tr><td>Total requests</td><td>@Model.TotalRequests</td></tr>
+            <tr><td>Pending</td><td>@Model.PendingRequests</td></tr>
+            <tr><td>Accepted</td><td>@Model.AcceptedRequests</td></tr>
+            <tr><td>Rejected</td><td>@Model.RejectedRequests</td></tr>
+        </table>
+    </div>
+    <div class="col-md-4">
+        <h4>Sessions</h4>
+        <table class="table table-sm">
+            <tr><td>Scheduled</td><td>@Model.ScheduledSessions</td></tr>
+            <tr><td>Completed</td><td>@Model.CompletedSessions</td></tr>
+            <tr><td>Cancelled</td><td>@Model.CancelledSessions</td></tr>
+        </table>
+    </div>
+</div>
+
+<h4 class="mt-3">Average Rating per Mentor</h4>
+
+@if (Model.MentorRatings.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Mentor</th>
+                <th>Average Rating</th>
+                <th>Number of Ratings</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.MentorRatings)
+            {
+                <tr>
+                    <td>@item.MentorName</td>
+                    <td>@item.AverageRating.ToString("0.00") / 5</td>
+                    <td>@item.FeedbackCount</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">No mentee ratings yet.</div>
+}

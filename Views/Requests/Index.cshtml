@@ -1,0 +1,74 @@
+﻿@model IEnumerable<SmartMatchMVC.Models.MentorshipRequest>
+
+@{
+    ViewData["Title"] = "Mentorship Requests";
+}
+
+<h1>Mentorship Requests</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (User.IsInRole("Mentee"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">New Request</a>
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Mentee</th>
+            <th>Email</th>
+            <th>Goal</th>
+            <th>Mentor</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MenteeName</td>
+                <td>@item.MenteeEmail</td>
+                <td>@item.Goal</td>
+                <td>@item.Mentor?.FullName</td>
+                <td>@item.Status</td>
+                <td>@item.RequestDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @if (User.IsInRole("Mentor") && item.Status == "Pending")
+                    {
+                        <form asp-action="Decide" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <input type="hidden" name="decision" value="Accept" />
+                            <button type="submit" class="btn btn-sm btn-primary">Accept</button>
+                        </form>
+                        <form asp-action="Decide" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <input type="hidden" name="decision" value="Reject" />
+                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                        </form>
+                    }
+
+                    @if (User.IsInRole("Mentee") && item.Status == "Pending")
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Cancel</a>
+                    }
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

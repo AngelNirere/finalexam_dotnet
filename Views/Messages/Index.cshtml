@@ -1,0 +1,39 @@
+﻿@model IEnumerable<SmartMatchMVC.Models.MentorshipRequest>
+
+@{
+    ViewData["Title"] = "Messages";
+}
+
+<h1>Messages</h1>
+<p>You can message the people you are matched with. Choose a mentorship to open its conversation.</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">You have no accepted mentorships yet, so there is nobody to message.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Mentee</th>
+                <th>Mentor</th>
+                <th>Goal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MenteeName</td>
+                    <td>@item.Mentor?.FullName</td>
+                    <td>@item.Goal</td>
+                    <td>
+                        <a asp-action="Chat" asp-route-requestId="@item.Id" class="btn btn-sm btn-primary">Open Conversation</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

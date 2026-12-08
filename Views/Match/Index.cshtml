@@ -1,0 +1,82 @@
+﻿@model SmartMatchMVC.Models.MatchSearch
+
+@{
+    ViewData["Title"] = "Find Mentors";
+    var results = ViewBag.Results as List<SmartMatchMVC.Models.MatchResult>;
+}
+
+<h1>Find My Best Mentors</h1>
+<p>Enter your skills and industry. Smart Match compares them with every available mentor and ranks the best matches.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Skills" class="form-label"></label>
+                <input asp-for="Skills" class="form-control" placeholder="e.g. C#, SQL, ASP.NET" />
+                <span asp-validation-for="Skills" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Industry" class="form-label"></label>
+                <input asp-for="Industry" class="form-control" placeholder="e.g. Software" />
+                <span asp-validation-for="Industry" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Find Matches</button>
+        </form>
+    </div>
+</div>
+
+@if (ViewBag.Searched == true)
+{
+    <hr />
+    <h4>Recommended Mentors</h4>
+
+    @if (results != null && results.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Mentor</th>
+                    <th>Industry</th>
+                    <th>Skills</th>
+                    <th>Match Score</th>
+                    <th>Common Terms</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < results.Count; i++)
+                {
+                    var r = results[i];
+                    <tr>
+                        <td>@(i + 1)</td>
+                        <td>@r.Mentor.FullName</td>
+                        <td>@r.Mentor.Industry</td>
+                        <td>@r.Mentor.Skills</td>
+                        <td><strong>@r.Score%</strong></td>
+                        <td>@string.Join(", ", r.CommonTerms)</td>
+                        <td>
+                            @if (User.IsInRole("Mentee"))
+                            {
+                                <a asp-controller="Requests" asp-action="Create" asp-route-mentorId="@r.Mentor.Id" class="btn btn-sm btn-primary">Send Request</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-warning">No available mentor matches your profile. Try different skills.</div>
+    }
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

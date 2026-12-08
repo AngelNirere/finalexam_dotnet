@@ -1,0 +1,80 @@
+﻿@model IEnumerable<SmartMatchMVC.Models.Session>
+
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<h1>Mentoring Sessions</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (User.IsInRole("Mentee") || User.IsInRole("Mentor"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Schedule a Session</a>
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date and Time</th>
+            <th>Mentee</th>
+            <th>Mentor</th>
+            <th>Topic</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.SessionDate.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@item.Request?.MenteeName</td>
+                <td>@item.Request?.Mentor?.FullName</td>
+                <td>@item.Topic</td>
+                <td>
+                    @if (item.Status == "Scheduled")
+                    {
+                        <span class="badge bg-warning text-dark">Scheduled</span>
+                    }
+                    else if (item.Status == "Completed")
+                    {
+                        <span class="badge bg-success">Completed</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Cancelled</span>
+                    }
+                </td>
+                <td>
+                    @if (item.Status == "Scheduled")
+                    {
+                        @if (User.IsInRole("Mentor"))
+                        {
+                            <form asp-action="Complete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-primary">Mark Completed</button>
+                            </form>
+                        }
+                        <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                        </form>
+                    }
+
+                    @if (item.Status == "Completed" && (User.IsInRole("Mentee") || User.IsInRole("Mentor")))
+                    {
+                        <a asp-controller="Feedback" asp-action="Create" asp-route-sessionId="@item.Id" class="btn btn-sm btn-warning">Give Feedback</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

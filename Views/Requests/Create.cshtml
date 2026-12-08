@@ -1,0 +1,36 @@
+﻿@model SmartMatchMVC.Models.MentorshipRequest
+
+@{
+    ViewData["Title"] = "New Request";
+}
+
+<h1>New Mentorship Request</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Goal" class="form-label"></label>
+                <input asp-for="Goal" class="form-control" placeholder="e.g. Learn backend development" />
+                <span asp-validation-for="Goal" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="MentorId" class="form-label"></label>
+                <select asp-for="MentorId" class="form-select" asp-items="ViewBag.Mentors">
+                    <option value="">-- Select a mentor --</option>
+                </select>
+                <span asp-validation-for="MentorId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Request</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

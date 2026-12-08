@@ -1,0 +1,42 @@
+﻿@model SmartMatchMVC.Models.Session
+
+@{
+    ViewData["Title"] = "Schedule a Session";
+}
+
+<h1>Schedule a Session</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="RequestId" class="form-label">Mentorship</label>
+                <select asp-for="RequestId" class="form-select" asp-items="ViewBag.Requests">
+                    <option value="">-- Select an accepted mentorship --</option>
+                </select>
+                <span asp-validation-for="RequestId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SessionDate" class="form-label"></label>
+                <input asp-for="SessionDate" type="datetime-local" class="form-control" />
+                <span asp-validation-for="SessionDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Topic" class="form-label"></label>
+                <input asp-for="Topic" class="form-control" placeholder="e.g. Introduction to ASP.NET" />
+                <span asp-validation-for="Topic" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Schedule</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
